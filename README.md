@@ -1,7 +1,7 @@
 # CSN-DA24TTA - Nguyễn Minh Khang - Quản Lý Nhà Trọ Sinh Viên (SQL Server)
 
 ## Đề tài: Xây dựng cơ sở dữ liệu quản lý Nhà trọ sinh viên và viết các câu truy vấn minh họa
-![Badge](https://img.shields.io/badge/Status-In%20Progress%20(Tu%E1%BA%A7n%203)-yellow) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat&logo=microsoftsqlserver&logoColor=white) ![T-SQL](https://img.shields.io/badge/T--SQL-0078D4?style=flat&logo=databricks&logoColor=white)
+![Badge](https://img.shields.io/badge/Status-Ho%C3%A0n%20th%C3%A0nh%20(Tu%E1%BA%A7n%204)-brightgreen) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat&logo=microsoftsqlserver&logoColor=white) ![T-SQL](https://img.shields.io/badge/T--SQL-0078D4?style=flat&logo=databricks&logoColor=white)
 
 ## 1. THÔNG TIN TÁC GIẢ
 - **Giảng viên hướng dẫn:** ThS. Võ Thành C
@@ -58,7 +58,7 @@ ERD gồm 11 thực thể và 13 mối quan hệ; chuyển sang mô hình quan h
 
 **Chuẩn hóa:** 11/12 bảng đạt BCNF. Riêng `Hoa_don` đạt 3NF: các cột đơn giá, tiền điện/nước/phòng/dịch vụ được chụp tại thời điểm lập hóa đơn và giữ lại có chủ đích để bảo toàn lịch sử giá khi bảng giá thay đổi.
 
-Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng buộc toàn vẹn: xem `thesis/doc/Chi_Tiet_Thuc_The&Rang_buoc&Quan_he.docx`.
+Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng buộc toàn vẹn: xem `thesis/doc/Mo_ta_Thuc_the_Quan_he_Rang_buoc.docx`; lược đồ quan hệ, phụ thuộc hàm và chuẩn hóa: xem `thesis/doc/Chuan_hoa & Luoc_do_quan_he.docx`.
 
 ---
 
@@ -72,23 +72,29 @@ Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng 
 **Cấu trúc thư mục chính:**
 ```
 .
-├── progress-report/                                  # Báo cáo tiến độ từng tuần
+├── progress-report/                                      # Báo cáo tiến độ
 │   ├── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan1.docx  # Báo cáo tiến độ tuần 1
 │   ├── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan2.docx  # Báo cáo tiến độ tuần 2
-│   └── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan3.docx  # Báo cáo tiến độ tuần 3
-├── thesis/                                           # Tài liệu đồ án
+│   ├── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan3.docx  # Báo cáo tiến độ tuần 3
+│   └── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan4.docx  # Báo cáo tiến độ tuần 4
+├── thesis/                                               # Tài liệu đồ án
 │   └── doc/
-│       ├── Yêu cầu quản lý.docx                      # Phân tích yêu cầu quản lý (tuần 1)
-│       ├── Chi_Tiet_Thuc_The&Rang_buoc&Quan_he.docx  # Thực thể, ràng buộc, quan hệ, chuẩn hóa (cập nhật tuần 2)
-│       └── erd/                                      # Sơ đồ ERD (tuần 2)
-│           ├── ERD-CSN.drawio                        # ERD dạng crow's foot (draw.io)
-│           ├── erd_chen.drawio                       # ERD dạng Chen (draw.io)
-│           └── erd.mmd / erd.png / erd.svg           # ERD dạng Mermaid và ảnh xuất
-├── sql/                                              # Script SQL Server (tuần 3)
-│   ├── 02_create_tables.sql                          # Cấu trúc bảng: khóa, ràng buộc, index, trigger, view
-│   ├── 04_seed_data.sql                              # Dữ liệu mẫu (chạy lại được nhiều lần)
-│   └── 05_muc5_nghiep_vu.sql                         # Mức 5: 7 stored procedure nghiệp vụ + khối thử nghiệm
-└── README.md                                         # Giới thiệu đồ án
+│       ├── Yêu cầu quản lý.docx                          # Phân tích yêu cầu quản lý (tuần 1)
+│       ├── Mo_ta_Thuc_the_Quan_he_Rang_buoc.docx         # Thực thể, mối quan hệ, ràng buộc toàn vẹn (tuần 2)
+│       ├── Chuan_hoa & Luoc_do_quan_he.docx              # Lược đồ quan hệ, phụ thuộc hàm, chuẩn hóa (tuần 2)
+│       ├── ERD-CSN 2.drawio.png                          # Sơ đồ ERD (tuần 2)
+│       ├── ERD.png                                       # Sơ đồ ERD dùng trong báo cáo
+│       ├── SoDoVatLy.png                                 # Sơ đồ mô hình vật lý
+│       ├── Lược đồ csdl.png                              # Lược đồ CSDL trên SQL Server
+│       ├── Danh_sach_truy_van.docx                       # 25 câu truy vấn minh họa kèm câu lệnh SQL (tuần 4)
+│       └── BaoCaoCSN-NguyenMinhKhang.docx                # Báo cáo đồ án hoàn chỉnh (tuần 4)
+├── src/
+│   └── database/                                         # Script SQL Server (tuần 3)
+│       ├── CautrucBang.sql                               # Cấu trúc bảng: khóa, ràng buộc, index, trigger, view
+│       ├── du_lieu_mau_20-11.sql                         # Dữ liệu mẫu (chạy lại được nhiều lần)
+│       ├── thu_tuc_luu_tru_va_truy_van_nghiep_vu.sql     # Mức 5: 7 stored procedure nghiệp vụ + khối thử nghiệm
+│       └── demo_25_cau.sql                               # 25 câu truy vấn demo, khớp Chương 4 báo cáo
+└── README.md                                             # Giới thiệu đồ án
 ```
 
 ---
@@ -99,7 +105,7 @@ Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng 
 | 1 | 12/10/2026 – 18/10/2026 | Tìm hiểu, phân tích nghiệp vụ quản lý nhà trọ; xác định thực thể, thuộc tính và mối quan hệ | ✅ Hoàn thành |
 | 2 | 02/11/2026 – 08/11/2026 | Xây dựng ERD và mô hình quan hệ; chuẩn hóa và hoàn thiện thiết kế các bảng | ✅ Hoàn thành |
 | 3 | 23/11/2026 – 29/11/2026 | Tạo CSDL, bảng, ràng buộc, nạp dữ liệu mẫu; viết truy vấn cơ bản, nghiệp vụ, thống kê; kiểm thử | ✅ Hoàn thành |
-| 4 | 14/12/2026 – 20/12/2026 | Hoàn thiện báo cáo và chuẩn bị trình bày | ⬜ Chưa bắt đầu |
+| 4 | 14/12/2026 – 20/12/2026 | Hoàn thiện báo cáo và chuẩn bị trình bày | ✅ Hoàn thành |
 
 ### Kết quả tuần 1
 - Phân tích xong yêu cầu quản lý: nhà trọ, phòng trọ, sinh viên, hợp đồng thuê, hóa đơn – thanh toán, tra cứu và thống kê.
@@ -132,6 +138,14 @@ Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng 
 - Kiểm thử: chạy toàn bộ script trên SQL Server; mỗi thủ tục có khối thử nghiệm cả trường hợp đúng và trường hợp vi phạm ràng buộc (bọc trong `BEGIN TRAN ... ROLLBACK`).
 - Điều chỉnh thiết kế: `Hop_dong_thue.ngayHetHopDongDuKien` chuyển sang bắt buộc (NOT NULL), mặc định ngày bắt đầu + 1 năm do thủ tục lập hợp đồng điền.
 
+### Kết quả tuần 4
+- Hoàn thành báo cáo đồ án `thesis/doc/BaoCaoCSN-NguyenMinhKhang.docx` gồm 5 chương (tổng quan, cơ sở lý thuyết, hiện thực hóa nghiên cứu, kết quả nghiên cứu, kết luận và hướng phát triển) cùng phụ lục mã nguồn thủ tục và trigger.
+- Chốt bộ 25 câu truy vấn minh họa dùng để demo, chia 5 nhóm: tra cứu, kết nối nhiều bảng, thống kê, công nợ trên `vw_HoaDon`, 7 thủ tục nghiệp vụ có transaction (câu 19 đến 25). `Danh_sach_truy_van.docx` đã cập nhật theo đúng số câu trong báo cáo.
+- Bổ sung thiết kế chỉ mục: 16 chỉ mục không cụm, gồm 10 chỉ mục phục vụ truy vấn và 6 chỉ mục duy nhất có lọc bảo đảm ràng buộc (RB10, RB28, RB29, RB51, RB53).
+- Đánh giá chỉ mục trên 300.000 dòng thử nghiệm: dùng `IX_PhongTro_DienTich` giảm số trang đọc từ 3.800 xuống 358 (hơn 10 lần), thời gian CPU giảm khoảng 3 lần.
+- Kiểm thử các ràng buộc toàn vẹn quan trọng và ghi kết quả vào báo cáo.
+- Hoàn thành slide trình bày bảo vệ đồ án.
+
 ---
 
 ## 5. HƯỚNG DẪN CÀI ĐẶT (Installation Guide) ⚙️
@@ -154,13 +168,14 @@ CREATE DATABASE [QLPT-CSN] COLLATE Vietnamese_CI_AS;
 
 3. Mở từng file bằng **File → Open** (không copy–dán, tránh lỗi ký tự BOM ở đầu file) và chạy lần lượt:
 ```
-sql/02_create_tables.sql     -- bảng, ràng buộc, index, trigger, view
-sql/04_seed_data.sql         -- dữ liệu mẫu
-sql/05_muc5_nghiep_vu.sql    -- stored procedure Mức 5
+src/database/CautrucBang.sql                 -- bảng, ràng buộc, index, trigger, view
+src/database/du_lieu_mau_20-11.sql           -- dữ liệu mẫu
+src/database/thu_tuc_luu_tru_va_truy_van_nghiep_vu.sql -- stored procedure Mức 5
+src/database/demo_25_cau.sql                 -- 25 câu truy vấn demo (bôi đen từng câu rồi F5)
 ```
 Khi tạo lại từ đầu thì xóa CSDL (`DROP DATABASE [QLPT-CSN]`) rồi làm lại từ bước 2.
 
-4. Chạy thử: các khối thử nghiệm ở cuối file `05_muc5_nghiep_vu.sql` được bọc trong `BEGIN TRAN ... ROLLBACK`, bôi đen từng khối rồi nhấn F5; chạy xong dữ liệu mẫu trở về như cũ. Ví dụ:
+4. Chạy thử: các khối thử nghiệm ở cuối file `thu_tuc_luu_tru_va_truy_van_nghiep_vu.sql` được bọc trong `BEGIN TRAN ... ROLLBACK`, bôi đen từng khối rồi nhấn F5; chạy xong dữ liệu mẫu trở về như cũ. Ví dụ:
 ```sql
 EXEC sp_LapHoaDon 'HD011', 1095, 212;
 SELECT * FROM vw_HoaDon WHERE laQuaHan = 1;
