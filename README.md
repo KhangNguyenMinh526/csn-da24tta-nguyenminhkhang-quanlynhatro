@@ -9,7 +9,8 @@
 - **Sinh viên thực hiện:** Nguyễn Minh Khang
 - **Mã số sinh viên:** 110124083
 - **Mã lớp:** DA24TTA
-- **Liên hệ:** 110124083@st.tvu.edu.vn
+- **Email:** 110124083@st.tvu.edu.vn
+- **Điện thoại:** 0342459023
 
 ---
 
@@ -58,7 +59,7 @@ ERD gồm 11 thực thể và 13 mối quan hệ; chuyển sang mô hình quan h
 
 **Chuẩn hóa:** 11/12 bảng đạt BCNF. Riêng `Hoa_don` đạt 3NF: các cột đơn giá, tiền điện/nước/phòng/dịch vụ được chụp tại thời điểm lập hóa đơn và giữ lại có chủ đích để bảo toàn lịch sử giá khi bảng giá thay đổi.
 
-Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng buộc toàn vẹn: xem `thesis/doc/Mo_ta_Thuc_the_Quan_he_Rang_buoc.docx`; lược đồ quan hệ, phụ thuộc hàm và chuẩn hóa: xem `thesis/doc/Chuan_hoa & Luoc_do_quan_he.docx`.
+Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ, các ràng buộc toàn vẹn, lược đồ quan hệ và chuẩn hóa: xem Chương 3 của báo cáo `thesis/doc/BaoCaoCSN-NguyenMinhKhang-110124083-DA24TTA.docx`.
 
 ---
 
@@ -72,28 +73,32 @@ Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng 
 **Cấu trúc thư mục chính:**
 ```
 .
+├── setup/                                                # Cài đặt CSDL
+│   ├── cai_dat.bat                                       # Tạo CSDL và chạy lần lượt các script trong src/database (sqlcmd)
+│   └── HUONG_DAN_CAI_DAT (DOC TRUOC KHI CAI DAT).md      # Yêu cầu, sơ đồ triển khai, hướng dẫn cài đặt bằng SSMS
+├── src/
+│   └── database/                                         # Mã nguồn SQL Server và dữ liệu thử nghiệm
+│       ├── CautrucBang.sql                               # Cấu trúc bảng: khóa, ràng buộc, index, trigger, view
+│       ├── du_lieu_mau_20-11.sql                         # Dữ liệu mẫu (khớp kết quả trong báo cáo)
+│       ├── thu_tuc_luu_tru_va_truy_van_nghiep_vu.sql     # 7 stored procedure nghiệp vụ + khối thử nghiệm
+│       └── demo_25_cau.sql                               # 25 câu truy vấn demo, khớp Chương 4 báo cáo
 ├── progress-report/                                      # Báo cáo tiến độ
 │   ├── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan1.docx  # Báo cáo tiến độ tuần 1
 │   ├── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan2.docx  # Báo cáo tiến độ tuần 2
 │   ├── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan3.docx  # Báo cáo tiến độ tuần 3
 │   └── 110124083_NguyenMinhKhang_BaoCaoTienDoTuan4.docx  # Báo cáo tiến độ tuần 4
-├── thesis/                                               # Tài liệu đồ án
-│   └── doc/
-│       ├── Yêu cầu quản lý.docx                          # Phân tích yêu cầu quản lý (tuần 1)
-│       ├── Mo_ta_Thuc_the_Quan_he_Rang_buoc.docx         # Thực thể, mối quan hệ, ràng buộc toàn vẹn (tuần 2)
-│       ├── Chuan_hoa & Luoc_do_quan_he.docx              # Lược đồ quan hệ, phụ thuộc hàm, chuẩn hóa (tuần 2)
-│       ├── ERD-CSN 2.drawio.png                          # Sơ đồ ERD (tuần 2)
-│       ├── ERD.png                                       # Sơ đồ ERD dùng trong báo cáo
-│       ├── SoDoVatLy.png                                 # Sơ đồ mô hình vật lý
-│       ├── Lược đồ csdl.png                              # Lược đồ CSDL trên SQL Server
-│       ├── Danh_sach_truy_van.docx                       # 25 câu truy vấn minh họa kèm câu lệnh SQL (tuần 4)
-│       └── BaoCaoCSN-NguyenMinhKhang.docx                # Báo cáo đồ án hoàn chỉnh (tuần 4)
-├── src/
-│   └── database/                                         # Script SQL Server (tuần 3)
-│       ├── CautrucBang.sql                               # Cấu trúc bảng: khóa, ràng buộc, index, trigger, view
-│       ├── du_lieu_mau_20-11.sql                         # Dữ liệu mẫu (chạy lại được nhiều lần)
-│       ├── thu_tuc_luu_tru_va_truy_van_nghiep_vu.sql     # Mức 5: 7 stored procedure nghiệp vụ + khối thử nghiệm
-│       └── demo_25_cau.sql                               # 25 câu truy vấn demo, khớp Chương 4 báo cáo
+├── thesis/                                               # Tài liệu văn bản của đồ án
+│   ├── doc/                                              # Tài liệu dạng .docx
+│   │   ├── BaoCaoCSN-NguyenMinhKhang-110124083-DA24TTA.docx  # Báo cáo đồ án hoàn chỉnh
+│   │   ├── Danh_sach_truy_van.docx                       # 25 câu truy vấn minh họa kèm câu lệnh SQL (tuần 4)
+│   │   └── hinh-anh/                                     # Hình dùng trong báo cáo
+│   │       ├── ERD.png                                   # Sơ đồ ERD dùng trong báo cáo
+│   │       ├── SoDoVatLy.png                             # Sơ đồ mô hình vật lý
+│   │       └── Lược đồ csdl.png                          # Lược đồ CSDL trên SQL Server
+│   └── abs/                                              # Báo cáo trình bày (slide, poster)
+│       ├── Slide.pptx                                    # Slide bảo vệ đồ án
+│       ├── Slide.pdf                                     # Slide bảo vệ đồ án (bản PDF)
+│       └── Poster.pdf                                    # Poster giới thiệu đồ án
 └── README.md                                             # Giới thiệu đồ án
 ```
 
@@ -139,7 +144,7 @@ Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng 
 - Điều chỉnh thiết kế: `Hop_dong_thue.ngayHetHopDongDuKien` chuyển sang bắt buộc (NOT NULL), mặc định ngày bắt đầu + 1 năm do thủ tục lập hợp đồng điền.
 
 ### Kết quả tuần 4
-- Hoàn thành báo cáo đồ án `thesis/doc/BaoCaoCSN-NguyenMinhKhang.docx` gồm 5 chương (tổng quan, cơ sở lý thuyết, hiện thực hóa nghiên cứu, kết quả nghiên cứu, kết luận và hướng phát triển) cùng phụ lục mã nguồn thủ tục và trigger.
+- Hoàn thành báo cáo đồ án `thesis/doc/BaoCaoCSN-NguyenMinhKhang-110124083-DA24TTA.docx` gồm 5 chương (tổng quan, cơ sở lý thuyết, hiện thực hóa nghiên cứu, kết quả nghiên cứu, kết luận và hướng phát triển) cùng phụ lục mã nguồn thủ tục và trigger.
 - Chốt bộ 25 câu truy vấn minh họa dùng để demo, chia 5 nhóm: tra cứu, kết nối nhiều bảng, thống kê, công nợ trên `vw_HoaDon`, 7 thủ tục nghiệp vụ có transaction (câu 19 đến 25). `Danh_sach_truy_van.docx` đã cập nhật theo đúng số câu trong báo cáo.
 - Bổ sung thiết kế chỉ mục: 16 chỉ mục không cụm, gồm 10 chỉ mục phục vụ truy vấn và 6 chỉ mục duy nhất có lọc bảo đảm ràng buộc (RB10, RB28, RB29, RB51, RB53).
 - Đánh giá chỉ mục trên 300.000 dòng thử nghiệm: dùng `IX_PhongTro_DienTich` giảm số trang đọc từ 3.800 xuống 358 (hơn 10 lần), thời gian CPU giảm khoảng 3 lần.
@@ -157,11 +162,13 @@ Chi tiết thuộc tính, kiểu dữ liệu, 13 mối quan hệ và các ràng 
 ### Các bước cài đặt
 1. Clone repository:
 ```bash
-git clone <repo-url>
-cd <project-folder>
+git clone https://github.com/KhangNguyenMinh526/csn-da24tta-nguyenminhkhang-quanlynhatro.git
+cd csn-da24tta-nguyenminhkhang-quanlynhatro
 ```
 
-2. Trong SSMS, tạo CSDL (collation tiếng Việt):
+2. Cách nhanh: chạy `setup\cai_dat.bat` (cần `sqlcmd`, xem `setup/HUONG_DAN_CAI_DAT (DOC TRUOC KHI CAI DAT).md`), rồi chuyển sang bước 4. Hoặc làm thủ công như sau.
+
+   Trong SSMS, tạo CSDL (collation tiếng Việt):
 ```sql
 CREATE DATABASE [QLPT-CSN] COLLATE Vietnamese_CI_AS;
 ```

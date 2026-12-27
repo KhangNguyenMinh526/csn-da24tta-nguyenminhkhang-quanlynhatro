@@ -75,7 +75,7 @@ JOIN Nha_tro nt    ON nt.maNhaTro = p.maNhaTro
 JOIN Phuong_xa px  ON px.maPhuongXa = nt.maPhuongXa
 WHERE p.trangThai = N'Còn trống'
   AND lp.coGac = 1 AND lp.coMayLanh = 1
-  AND px.maPhuongXa = 'PX01'
+  AND tenPhuongXa=N'Long Châu'
 ORDER BY p.giaThue;
 GO
 
